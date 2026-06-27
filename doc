@@ -1,0 +1,30 @@
+apt install -y cephadm or 
+ip addr show
+# یا
+hostname -I
+
+  sudo cephadm bootstrap --mon-ip <mon-ip>
+#access to shell 
+  cephadm shell
+ # permanent access to shell
+  cephadm add-repo --release tentacle
+cephadm install ceph-common
+
+  ceph -v
+
+  ceph status
+
+
+  #in killer coda for view dashboard
+ ceph config set mgr mgr/dashboard/ssl false
+
+  ceph config set mgr mgr/dashboard/server_addr 0.0.0.0
+  ceph config set mgr mgr/dashboard/server_port 8443
+  ceph mgr module disable dashboard
+sudo ceph mgr module enable dashboard
+
+#  or 
+ceph orch apply mgmt-gateway --port 8443 --enable-auth=true
+
+  
+  
